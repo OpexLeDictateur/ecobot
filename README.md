@@ -11,6 +11,7 @@ En groupe, nous concevons un robot aquatique collecteur pour le concours Konkour
 
 ## Fonctionnalités réalisées
 - Affichage du bassin dans le terminal
+- Déplacement vers le déchet le plus proche
 
 ## Technologies utilisées
 - Python 3 (bibliothèque standard uniquement)
