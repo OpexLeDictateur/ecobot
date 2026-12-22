@@ -1,5 +1,6 @@
 """Le robot collecteur."""
 from bassin import PONTON
+from bassin import TYPES
 
 BATTERIE_MAX = 100  # 1 unité = 1 déplacement
 CAPACITE_BAC = 6
@@ -18,6 +19,7 @@ class Robot:
         self.batterie = BATTERIE_MAX
         self.bac = 0
         self.retours = 0
+        self.masse = 0
 
     def plus_proche(self, dechets):
         return min(dechets, key=lambda d: (distance(self.position, d), d))
@@ -47,6 +49,7 @@ class Robot:
 
     def ramasser(self, dechets):
         if self.position in dechets:
-            dechets.remove(self.position)
+            type_dechet = dechets.pop(self.position)
+            self.masse += TYPES[type_dechet][1]
             self.collectes += 1
             self.bac += 1
