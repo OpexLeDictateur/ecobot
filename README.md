@@ -14,6 +14,7 @@ En groupe, nous concevons un robot aquatique collecteur pour le concours Konkour
 - Déplacement vers le déchet le plus proche
 - Batterie, capacité du bac et retour au ponton
 - Courant qui fait dériver les déchets, 3 types de déchets et masse récupérée
+- Comparaison de 2 stratégies sur 50 bassins et export CSV
 
 ## Technologies utilisées
 - Python 3 (bibliothèque standard uniquement)
@@ -23,3 +24,6 @@ En groupe, nous concevons un robot aquatique collecteur pour le concours Konkour
 ```
 python main.py
 ```
+
+## Limites
+Le modèle est simplifié : grille sans obstacles, courant dans une seule direction, et un déplacement consomme toujours la même énergie.
