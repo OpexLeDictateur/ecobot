@@ -1,0 +1,22 @@
+# ÉcoBot : simulation d'un robot collecteur de déchets flottants
+
+## Contexte
+En groupe, nous concevons un robot aquatique collecteur pour le concours Konkours « Intelligent Boats Macroplastique Challenge ». Ce projet simule sa navigation dans un bassin avant de passer au réel.
+
+## Objectifs
+- Représenter un bassin avec des déchets flottants
+- Faire ramasser tous les déchets par le robot
+- Tenir compte de ses limites (batterie, taille du bac)
+- Comparer des stratégies de collecte
+
+## Fonctionnalités réalisées
+- Affichage du bassin dans le terminal
+
+## Technologies utilisées
+- Python 3 (bibliothèque standard uniquement)
+- Git et GitHub
+
+## Lancement
+```
+python main.py
+```
