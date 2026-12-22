@@ -1,6 +1,9 @@
 """Le robot collecteur."""
 from bassin import PONTON
 
+BATTERIE_MAX = 100  # 1 unité = 1 déplacement
+CAPACITE_BAC = 6
+
 
 def distance(a, b):
     """Distance en nombre de déplacements (pas de diagonale)."""
@@ -12,6 +15,9 @@ class Robot:
         self.position = PONTON
         self.distance_totale = 0
         self.collectes = 0
+        self.batterie = BATTERIE_MAX
+        self.bac = 0
+        self.retours = 0
 
     def plus_proche(self, dechets):
         return min(dechets, key=lambda d: (distance(self.position, d), d))
@@ -27,8 +33,20 @@ class Robot:
             return
         self.position = (x, y)
         self.distance_totale += 1
+        self.batterie -= 1
+
+    def doit_rentrer(self, cible):
+        """Vrai si le bac est plein ou si la batterie ne permet pas l'aller-retour."""
+        besoin = distance(self.position, cible) + distance(cible, PONTON)
+        return self.bac >= CAPACITE_BAC or self.batterie < besoin + 2
+
+    def vider_et_recharger(self):
+        self.bac = 0
+        self.batterie = BATTERIE_MAX
+        self.retours += 1
 
     def ramasser(self, dechets):
         if self.position in dechets:
             dechets.remove(self.position)
             self.collectes += 1
+            self.bac += 1
