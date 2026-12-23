@@ -1,4 +1,4 @@
-# ÉcoBot : simulation d'un robot collecteur de déchets flottants
+﻿# ÉcoBot : simulation d'un robot collecteur de déchets flottants
 
 ## Contexte
 Avec mon groupe, nous concevons un robot flottant collecteur pour le concours Konkours « Intelligent Boats Macroplastique Challenge ». J'ai voulu simuler en Python sa façon de se déplacer dans un bassin, pour comparer deux stratégies de ramassage en tenant compte de la batterie et de la taille du bac.
@@ -22,7 +22,7 @@ Avec mon groupe, nous concevons un robot flottant collecteur pour le concours Ko
 
 ## Lancement
 ```
-python main.py
+python src/main.py
 ```
 
 ## Limites
